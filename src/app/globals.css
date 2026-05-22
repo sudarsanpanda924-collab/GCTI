@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f8fbff;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --muted: #eef4ff;
+  --muted-foreground: #5b6474;
+  --primary: #155eef;
+  --primary-foreground: #ffffff;
+  --accent: #7c3aed;
+  --accent-foreground: #ffffff;
+  --success: #0f9f6e;
+  --warning: #d97706;
+  --border: #dbe6f5;
+  --ring: #7c3aed;
+  --surface: rgba(255, 255, 255, 0.76);
+  --shadow-soft: 0 24px 70px rgba(20, 41, 82, 0.14);
+}
+
+.dark {
+  --background: #080b14;
+  --foreground: #f4f7fb;
+  --card: #101624;
+  --card-foreground: #f4f7fb;
+  --muted: #162033;
+  --muted-foreground: #a7b2c5;
+  --primary: #6ea8ff;
+  --primary-foreground: #06111f;
+  --accent: #c4a4ff;
+  --accent-foreground: #130a24;
+  --success: #48d597;
+  --warning: #f8b84e;
+  --border: #253149;
+  --ring: #c4a4ff;
+  --surface: rgba(13, 19, 32, 0.78);
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.36);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(21, 94, 239, 0.06), transparent 32rem),
+    linear-gradient(315deg, rgba(124, 58, 237, 0.06), transparent 34rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.22);
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px);
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--primary) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
